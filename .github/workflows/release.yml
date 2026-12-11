@@ -1,6 +1,6 @@
 name: Release
 
-# CZL 图床 Android 安装包的编译与发布。源码在私有仓库 woodchen-ink/czlimg-go, 本仓库公开 (Actions 不计分钟),
+# CZL 图床 Android 安装包的编译与发布。源码在私有仓库 woodchen-ink/czlimg, 本仓库公开 (Actions 不计分钟),
 # 按传入的 commit SHA 拉源码到 src/ → 类型检查 / lint → 签名 APK → SHA256SUMS → 同名标签 Release。
 # 安装包经 CZL Connect「发布下载」分发 (https://connect.czl.net/download/czlimg), App 内更新读 /dl/czlimg/latest.json。
 #
@@ -16,7 +16,7 @@ name: Release
 #   - 不响应 PR 触发
 #
 # secret:
-#   SOURCE_REPO_TOKEN            fine-grained PAT, 仅 czlimg-go: Contents 只读
+#   SOURCE_REPO_TOKEN            fine-grained PAT, 仅 czlimg: Contents 只读
 #   ANDROID_KEYSTORE_BASE64      正式签名 keystore (PKCS12) 的 base64
 #   ANDROID_KEYSTORE_PASSWORD    keystore 与 key 共用密码 (别名固定 czlimg)
 
@@ -41,7 +41,7 @@ permissions:
   contents: write
 
 env:
-  SOURCE_REPO: woodchen-ink/czlimg-go
+  SOURCE_REPO: woodchen-ink/czlimg
 
 jobs:
   android:
